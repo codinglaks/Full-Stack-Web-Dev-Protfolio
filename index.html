@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lakshya Singh | Full Stack Web Developer</title>
     
-    <link rel="stylesheet" href="D:\Full-Stack-Web-Dev-Protfolio\assets\css\index_style.css">
+    <link rel="stylesheet" href="assets/css/index_style.css">
 </head>
 <body>
 
@@ -27,6 +27,7 @@
                     <li><a href="#about">About</a></li>
                     <li><a href="#skills">Skills</a></li>
                     <li><a href="#education">Education</a></li>
+                    <li><a href="#journey">Journey</a></li>
                     <li><a href="#career">Career & Projects</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
@@ -128,106 +129,114 @@
     </section>
 
     <section id="skills">
-        <h2 class="section-title"><i class="fa-solid fa-code"></i> Skills <span>& Tools</span></h2>
-        <p class="section-subtitle">Structured soft skills, technical competencies, frameworks, and software tools.</p>
+    <div class="section-head cat-head">
+      <div class="cat-select" id="catSelect">
+        <h2 class="section-title cat-title">
+          <button class="cat-toggle" id="catToggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="catMenu">
+            <span id="catCurrent">Languages &amp; Tools</span>
+            <span class="cat-arrow" aria-hidden="true"><svg class="icon"><use href="#icon-chevron"></use></svg></span>
+          </button>
+        </h2>
+        <ul class="cat-menu" id="catMenu" role="listbox" aria-label="Choose a category" tabindex="-1">
+          <li role="option" id="catopt-tech" data-cat="tech" aria-selected="true"><svg class="icon"><use href="#icon-code"></use></svg><span>Languages &amp; Tools<small>Tech stack</small></span></li>
+          <li role="option" id="catopt-gaming" data-cat="gaming" aria-selected="false"><svg class="icon"><use href="#icon-gamepad"></use></svg><span>Gaming &amp; Games<small>Games, platforms &amp; play style</small></span></li>
+          <li role="option" id="catopt-editing" data-cat="editing" aria-selected="false"><svg class="icon"><use href="#icon-camera"></use></svg><span>Editing &amp; Creative Tools<small>Software &amp; techniques</small></span></li>
+        </ul>
+      </div>
+      <p class="section-subtitle" id="catSub" aria-live="polite">A strong foundation in web development and programming — continuously growing through practical projects and modern technologies.</p>
+    </div>
 
-        <div class="category-heading"><i class="fa-solid fa-brain"></i> Soft Skills</div>
-        <div class="skills-grid">
-            <div class="glass-card skill-card">
-                <i class="fa-solid fa-people-roof skill-icon"></i>
-                <div class="skill-name">Leadership</div>
-                <div class="skill-desc">Guiding development goals & project vision</div>
-            </div>
-            <div class="glass-card skill-card">
-                <i class="fa-solid fa-users-gear skill-icon"></i>
-                <div class="skill-name">Team Management</div>
-                <div class="skill-desc">Collaborative coordination and task alignment</div>
-            </div>
-            <div class="glass-card skill-card">
-                <i class="fa-solid fa-puzzle-piece skill-icon"></i>
-                <div class="skill-name">Problem Solving</div>
-                <div class="skill-desc">Analytical approach to resolving complex bugs</div>
-            </div>
-            <div class="glass-card skill-card">
-                <i class="fa-solid fa-lightbulb skill-icon"></i>
-                <div class="skill-name">Creative Thinking</div>
-                <div class="skill-desc">Designing smooth, user-focused UI experiences</div>
-            </div>
-            <div class="glass-card skill-card">
-                <i class="fa-solid fa-shield-halved skill-icon"></i>
-                <div class="skill-name">Self-Discipline</div>
-                <div class="skill-desc">Consistent learning and reliable project delivery</div>
-            </div>
-        </div>
-
-        <div class="category-heading"><i class="fa-solid fa-laptop-code"></i> Technical Skills & Frameworks</div>
-        <div class="skills-grid">
-            <div class="glass-card skill-card">
-                <i class="fa-brands fa-html5 skill-icon"></i>
-                <div class="skill-name">HTML5</div>
-                <div class="skill-desc">Semantic markup & accessible layouts</div>
-            </div>
-            <div class="glass-card skill-card">
-                <i class="fa-brands fa-css3-alt skill-icon"></i>
-                <div class="skill-name">CSS3</div>
-                <div class="skill-desc">Flexbox, Grid, animations & glassmorphism</div>
-            </div>
-            <div class="glass-card skill-card">
-                <i class="fa-brands fa-js skill-icon"></i>
-                <div class="skill-name">JavaScript</div>
-                <div class="skill-desc">DOM manipulation, ES6+, dynamic Web APIs</div>
-            </div>
-            <div class="glass-card skill-card">
-                <i class="fa-brands fa-react skill-icon"></i>
-                <div class="skill-name">React.js</div>
-                <div class="skill-desc">Component-driven single page applications</div>
-            </div>
-            <div class="glass-card skill-card">
-                <i class="fa-brands fa-node-js skill-icon"></i>
-                <div class="skill-name">Node.js & Express</div>
-                <div class="skill-desc">Backend server architecture & REST APIs</div>
-            </div>
-            <div class="glass-card skill-card">
-                <i class="fa-brands fa-python skill-icon"></i>
-                <div class="skill-name">Python</div>
-                <div class="skill-desc">Application logic & database management scripts</div>
-            </div>
-            <div class="glass-card skill-card">
-                <i class="fa-solid fa-code skill-icon"></i>
-                <div class="skill-name">C / C++ & Java</div>
-                <div class="skill-desc">Foundational programming & OOP concepts</div>
-            </div>
-            <div class="glass-card skill-card">
-                <i class="fa-brands fa-bootstrap skill-icon"></i>
-                <div class="skill-name">Tailwind & Bootstrap</div>
-                <div class="skill-desc">Responsive CSS utility frameworks</div>
-            </div>
-        </div>
-
-        <div class="category-heading"><i class="fa-solid fa-screwdriver-wrench"></i> Apps, Tools & Databases</div>
-        <div class="skills-grid">
-            <div class="glass-card skill-card">
-                <i class="fa-brands fa-github skill-icon"></i>
-                <div class="skill-name">Git & GitHub</div>
-                <div class="skill-desc">Version control & codebase repository management</div>
-            </div>
-            <div class="glass-card skill-card">
-                <i class="fa-solid fa-code-merge skill-icon"></i>
-                <div class="skill-name">VS Code</div>
-                <div class="skill-desc">Primary IDE for development & debugging</div>
-            </div>
-            <div class="glass-card skill-card">
-                <i class="fa-solid fa-database skill-icon"></i>
-                <div class="skill-name">MySQL & MongoDB</div>
-                <div class="skill-desc">Relational & NoSQL database management</div>
-            </div>
-            <div class="glass-card skill-card">
-                <i class="fa-solid fa-cloud-arrow-up skill-icon"></i>
-                <div class="skill-name">GitHub Pages & Cloud</div>
-                <div class="skill-desc">Web hosting, deployment & REST API consumption</div>
-            </div>
-        </div>
-    </section>
+    <div class="cat-panel" id="cat-tech" data-cat="tech">
+      <div class="table-pair">
+      <div class="table-col glass-card">
+        <h3 class="col-title"><svg class="icon"><use href="#icon-code"></use></svg> Languages &amp; Skills</h3>
+        <table class="stack-table">
+          <thead><tr><th scope="col">Category</th><th scope="col">Stack</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Languages</th><td><ul class="tool-list"><li><button class="tool" type="button" data-name="HTML5" data-group="Languages & Tools"><img class="tool-tile" src="https://skillicons.dev/icons?i=html" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">HTML5</span></button></li><li><button class="tool" type="button" data-name="CSS3" data-group="Languages & Tools"><img class="tool-tile" src="https://skillicons.dev/icons?i=css" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">CSS3</span></button></li><li><button class="tool" type="button" data-name="JavaScript" data-group="Languages & Tools"><img class="tool-tile" src="https://skillicons.dev/icons?i=js" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">JavaScript</span></button></li><li><button class="tool" type="button" data-name="Python" data-group="Languages & Tools"><img class="tool-tile" src="https://skillicons.dev/icons?i=py" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Python</span></button></li><li><button class="tool" type="button" data-name="C" data-group="Languages & Tools"><img class="tool-tile" src="https://skillicons.dev/icons?i=c" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">C</span></button></li><li><button class="tool" type="button" data-name="C++" data-group="Languages & Tools"><img class="tool-tile" src="https://skillicons.dev/icons?i=cpp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">C++</span></button></li></ul></td></tr>
+            <tr><th scope="row">Backend</th><td><ul class="tool-list"><li><button class="tool" type="button" data-name="Flask" data-group="Languages & Tools"><img class="tool-tile" src="https://skillicons.dev/icons?i=flask" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Flask</span></button></li></ul></td></tr>
+            <tr><th scope="row">Data</th><td><ul class="tool-list"><li><button class="tool" type="button" data-name="Database / APIs" data-group="Languages & Tools" data-symbol="icon-db"><span class="tool-tile tool-tile--custom"><svg class="icon"><use href="#icon-db"></use></svg></span><span class="tool-name">Database / APIs</span></button></li></ul></td></tr>
+            <tr><th scope="row">AI</th><td><ul class="tool-list"><li><button class="tool" type="button" data-name="Generative AI" data-group="Languages & Tools" data-symbol="icon-spark"><span class="tool-tile tool-tile--custom"><svg class="icon"><use href="#icon-spark"></use></svg></span><span class="tool-name">Generative AI</span></button></li></ul></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-col glass-card">
+        <h3 class="col-title"><svg class="icon"><use href="#icon-wrench"></use></svg> Tools &amp; Technologies</h3>
+        <table class="stack-table">
+          <thead><tr><th scope="col">Category</th><th scope="col">Stack</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Tools</th><td><ul class="tool-list"><li><button class="tool" type="button" data-name="Git" data-group="Languages & Tools"><img class="tool-tile" src="https://skillicons.dev/icons?i=git" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Git</span></button></li><li><button class="tool" type="button" data-name="GitHub" data-group="Languages & Tools"><img class="tool-tile" src="https://skillicons.dev/icons?i=github" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">GitHub</span></button></li><li><button class="tool" type="button" data-name="VS Code" data-group="Languages & Tools"><img class="tool-tile" src="https://skillicons.dev/icons?i=vscode" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">VS Code</span></button></li><li><button class="tool" type="button" data-name="Chrome DevTools" data-group="Languages & Tools"><img class="tool-tile" src="https://skillicons.dev/icons?i=chrome" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Chrome DevTools</span></button></li></ul></td></tr>
+            <tr><th scope="row">Design &amp; Office</th><td><ul class="tool-list"><li><button class="tool" type="button" data-name="Figma" data-group="Languages & Tools"><img class="tool-tile" src="https://skillicons.dev/icons?i=figma" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Figma</span></button></li><li><button class="tool" type="button" data-name="Canva" data-group="Languages & Tools" data-symbol="icon-palette"><span class="tool-tile tool-tile--custom"><svg class="icon"><use href="#icon-palette"></use></svg></span><span class="tool-name">Canva</span></button></li><li><button class="tool" type="button" data-name="Microsoft Office" data-group="Languages & Tools" data-symbol="icon-office"><span class="tool-tile tool-tile--custom"><svg class="icon"><use href="#icon-office"></use></svg></span><span class="tool-name">Microsoft Office</span></button></li></ul></td></tr>
+            <tr><th scope="row">Deployment</th><td><ul class="tool-list"><li><button class="tool" type="button" data-name="Cloudflare" data-group="Languages & Tools"><img class="tool-tile" src="https://skillicons.dev/icons?i=cloudflare" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Cloudflare</span></button></li><li><button class="tool" type="button" data-name="Vercel" data-group="Languages & Tools"><img class="tool-tile" src="https://skillicons.dev/icons?i=vercel" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Vercel</span></button></li><li><button class="tool" type="button" data-name="GitHub" data-group="Languages & Tools"><img class="tool-tile" src="https://skillicons.dev/icons?i=github" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">GitHub</span></button></li><li><button class="tool" type="button" data-name="Firebase" data-group="Languages & Tools"><img class="tool-tile" src="https://skillicons.dev/icons?i=firebase" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Firebase</span></button></li></ul></td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+    </div>
+    <div class="cat-panel" id="cat-gaming" data-cat="gaming" hidden>
+      <div class="table-pair">
+      <div class="table-col glass-card">
+        <h3 class="col-title"><svg class="icon"><use href="#icon-gamepad"></use></svg> Games &amp; Platforms</h3>
+        <table class="stack-table">
+          <thead><tr><th scope="col">Category</th><th scope="col">Stack</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Favourite Games</th><td><ul class="tool-list"><li><button class="tool" type="button" data-name="PUBG: Battlegrounds" data-group="Gaming & Games · Favourite Games"><img class="tool-tile" src="assets/games/pubg.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">PUBG</span></button></li><li><button class="tool" type="button" data-name="Grand Theft Auto: Vice City" data-group="Gaming & Games · Favourite Games"><img class="tool-tile" src="assets/games/gta-vice-city.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">GTA Vice City</span></button></li><li><button class="tool" type="button" data-name="Grand Theft Auto: San Andreas" data-group="Gaming & Games · Favourite Games"><img class="tool-tile" src="assets/games/gta-san-andreas.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">GTA San Andreas</span></button></li><li><button class="tool" type="button" data-name="Grand Theft Auto V" data-group="Gaming & Games · Favourite Games"><img class="tool-tile" src="assets/games/gta-v.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">GTA V</span></button></li><li><button class="tool" type="button" data-name="Grand Theft Auto VI" data-group="Gaming & Games · Favourite Games"><img class="tool-tile" src="assets/games/gta-vi.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">GTA VI</span></button></li><li><button class="tool" type="button" data-name="Marvel's Spider-Man" data-group="Gaming & Games · Favourite Games"><img class="tool-tile" src="assets/games/spider-man.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Spider-Man</span></button></li><li><button class="tool" type="button" data-name="Red Dead Redemption 2" data-group="Gaming & Games · Favourite Games"><img class="tool-tile" src="assets/games/red-dead-redemption-2.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">RDR 2</span></button></li><li><button class="tool" type="button" data-name="Tomb Raider" data-group="Gaming & Games · Favourite Games"><img class="tool-tile" src="assets/games/tomb-raider.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Tomb Raider</span></button></li><li><button class="tool" type="button" data-name="The Walking Dead" data-group="Gaming & Games · Favourite Games"><img class="tool-tile" src="assets/games/the-walking-dead.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Walking Dead</span></button></li></ul></td></tr>
+            <tr><th scope="row">Most Played Games</th><td><ul class="tool-list"><li><button class="tool" type="button" data-name="Chess.com" data-group="Gaming & Games · Most Played Games"><img class="tool-tile" src="assets/games/chess-com.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Chess.com</span></button></li><li><button class="tool" type="button" data-name="Grand Theft Auto: Vice City" data-group="Gaming & Games · Most Played Games"><img class="tool-tile" src="assets/games/gta-vice-city.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">GTA Vice City</span></button></li><li><button class="tool" type="button" data-name="Battlegrounds Mobile India" data-group="Gaming & Games · Most Played Games"><img class="tool-tile" src="assets/games/bgmi.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">BGMI</span></button></li><li><button class="tool" type="button" data-name="Roblox" data-group="Gaming & Games · Most Played Games"><img class="tool-tile" src="assets/games/roblox.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Roblox</span></button></li></ul></td></tr>
+            <tr><th scope="row">Casual Games</th><td><ul class="tool-list"><li><button class="tool" type="button" data-name="Need For Speed" data-group="Gaming & Games · Casual Games"><img class="tool-tile" src="assets/games/need-for-speed.png" alt="" width="44" height="44" loading="lazy" decoding="async" data-fallback="assets/games/need-for-speed.svg"><span class="tool-name">Need For Speed</span></button></li><li><button class="tool" type="button" data-name="Uncharted" data-group="Gaming & Games · Casual Games"><img class="tool-tile" src="assets/games/uncharted.png" alt="" width="44" height="44" loading="lazy" decoding="async" data-fallback="assets/games/uncharted.svg"><span class="tool-name">Uncharted</span></button></li><li><button class="tool" type="button" data-name="Just Cause" data-group="Gaming & Games · Casual Games"><img class="tool-tile" src="assets/games/just-cause.png" alt="" width="44" height="44" loading="lazy" decoding="async" data-fallback="assets/games/just-cause.svg"><span class="tool-name">Just Cause</span></button></li></ul></td></tr>
+            <tr><th scope="row">Platforms</th><td><ul class="tool-list"><li><button class="tool" type="button" data-name="Steam" data-group="Gaming & Games · Platforms"><img class="tool-tile" src="assets/games/steam.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Steam</span></button></li><li><button class="tool" type="button" data-name="Epic Games Store" data-group="Gaming & Games · Platforms"><img class="tool-tile" src="assets/games/epic-games.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Epic Games</span></button></li><li><button class="tool" type="button" data-name="Google Play Games" data-group="Gaming & Games · Platforms"><img class="tool-tile" src="assets/games/google-play-games.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Play Games</span></button></li></ul></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-col glass-card">
+        <h3 class="col-title"><svg class="icon"><use href="#icon-heart"></use></svg> Interests &amp; Activities</h3>
+        <table class="stack-table">
+          <thead><tr><th scope="col">Category</th><th scope="col">Stack</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Game Genres</th><td><ul class="chip-list"><li><span class="emo" aria-hidden="true">🎯</span>FPS</li><li><span class="emo" aria-hidden="true">🌍</span>Open World</li><li><span class="emo" aria-hidden="true">⚔️</span>Action</li><li><span class="emo" aria-hidden="true">👻</span>Horror</li><li><span class="emo" aria-hidden="true">📖</span>Story-Driven</li><li><span class="emo" aria-hidden="true">🧭</span>Adventure</li></ul></td></tr>
+            <tr><th scope="row">Play Styles</th><td><ul class="chip-list"><li><span class="emo" aria-hidden="true">🏆</span>Competitive</li><li><span class="emo" aria-hidden="true">🧭</span>Exploration</li><li><span class="emo" aria-hidden="true">🧩</span>Strategy</li><li><span class="emo" aria-hidden="true">🎭</span>Storytelling</li></ul></td></tr>
+            <tr><th scope="row">Gaming Activities</th><td><ul class="chip-list"><li><span class="emo" aria-hidden="true">🎮</span>Casual Gaming</li><li><span class="emo" aria-hidden="true">🏅</span>Competitive Gaming</li><li><span class="emo" aria-hidden="true">🤝</span>Multiplayer</li></ul></td></tr>
+            <tr><th scope="row">Content Creation</th><td><ul class="chip-list"><li><span class="emo" aria-hidden="true">🎬</span>Gameplay</li><li><span class="emo" aria-hidden="true">🎥</span>Walkthroughs</li><li><span class="emo" aria-hidden="true">⭐</span>Reviews</li><li><span class="emo" aria-hidden="true">🔍</span>Early Access</li></ul></td></tr>
+            <tr><th scope="row">Game Analysis</th><td><ul class="chip-list"><li><span class="emo" aria-hidden="true">🧠</span>Game Mechanics</li><li><span class="emo" aria-hidden="true">🔬</span>Game Exploration</li><li><span class="emo" aria-hidden="true">⚙️</span>Game Development</li></ul></td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+    </div>
+    <div class="cat-panel" id="cat-editing" data-cat="editing" hidden>
+      <div class="table-pair">
+      <div class="table-col glass-card">
+        <h3 class="col-title"><svg class="icon"><use href="#icon-camera"></use></svg> Software &amp; Tools</h3>
+        <table class="stack-table">
+          <thead><tr><th scope="col">Category</th><th scope="col">Stack</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Photo Editing</th><td><ul class="tool-list"><li><button class="tool" type="button" data-name="Adobe Photoshop" data-group="Editing & Creative · Photo Editing"><img class="tool-tile" src="assets/editing/photoshop.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Photoshop</span></button></li><li><button class="tool" type="button" data-name="Adobe Illustrator" data-group="Editing & Creative · Photo Editing"><img class="tool-tile" src="assets/editing/illustrator.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Illustrator</span></button></li><li><button class="tool" type="button" data-name="Adobe Lightroom" data-group="Editing & Creative · Photo Editing"><img class="tool-tile" src="assets/editing/lightroom.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Lightroom</span></button></li><li><button class="tool" type="button" data-name="Autodesk SketchBook" data-group="Editing & Creative · Photo Editing"><img class="tool-tile" src="assets/editing/sketchbook.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">SketchBook</span></button></li><li><button class="tool" type="button" data-name="Picsart" data-group="Editing & Creative · Photo Editing"><img class="tool-tile" src="assets/editing/picsart.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Picsart</span></button></li><li><button class="tool" type="button" data-name="PixelLab" data-group="Editing & Creative · Photo Editing"><img class="tool-tile" src="assets/editing/pixellab.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">PixelLab</span></button></li></ul></td></tr>
+            <tr><th scope="row">Video Editing</th><td><ul class="tool-list"><li><button class="tool" type="button" data-name="Adobe Premiere Pro" data-group="Editing & Creative · Video Editing"><img class="tool-tile" src="assets/editing/premiere-pro.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Premiere Pro</span></button></li><li><button class="tool" type="button" data-name="Adobe After Effects" data-group="Editing & Creative · Video Editing"><img class="tool-tile" src="assets/editing/after-effects.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">After Effects</span></button></li><li><button class="tool" type="button" data-name="CapCut" data-group="Editing & Creative · Video Editing"><img class="tool-tile" src="assets/editing/capcut.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">CapCut</span></button></li><li><button class="tool" type="button" data-name="VN Video Editor" data-group="Editing & Creative · Video Editing"><img class="tool-tile" src="assets/editing/vn-editor.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">VN Editor</span></button></li><li><button class="tool" type="button" data-name="CyberLink PowerDirector" data-group="Editing & Creative · Video Editing"><img class="tool-tile" src="assets/editing/powerdirector.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Power Director</span></button></li></ul></td></tr>
+            <tr><th scope="row">Audio &amp; Voice Editing</th><td><ul class="tool-list"><li><button class="tool" type="button" data-name="Adobe Enhance Speech" data-group="Editing & Creative · Audio & Voice Editing"><img class="tool-tile" src="assets/editing/adobe-enhance-speech.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Enhance Speech</span></button></li><li><button class="tool" type="button" data-name="Adobe Audition" data-group="Editing & Creative · Audio & Voice Editing"><img class="tool-tile" src="assets/editing/adobe-audition.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Audition</span></button></li><li><button class="tool" type="button" data-name="Audacity" data-group="Editing & Creative · Audio & Voice Editing"><img class="tool-tile" src="assets/editing/audacity.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Audacity</span></button></li></ul></td></tr>
+            <tr><th scope="row">AI &amp; Online Tools</th><td><ul class="tool-list"><li><button class="tool" type="button" data-name="Adobe Podcast" data-group="Editing & Creative · AI & Online Tools"><img class="tool-tile" src="assets/editing/adobe-podcast.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Adobe Podcast</span></button></li><li><button class="tool" type="button" data-name="Canva" data-group="Editing & Creative · AI & Online Tools"><img class="tool-tile" src="assets/editing/canva.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Canva</span></button></li><li><button class="tool" type="button" data-name="Remove.bg" data-group="Editing & Creative · AI & Online Tools"><img class="tool-tile" src="assets/editing/remove-bg.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Remove.bg</span></button></li><li><button class="tool" type="button" data-name="Cleanup.pictures" data-group="Editing & Creative · AI & Online Tools"><img class="tool-tile" src="assets/editing/cleanup-pictures.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Cleanup</span></button></li><li><button class="tool" type="button" data-name="ElevenLabs" data-group="Editing & Creative · AI & Online Tools"><img class="tool-tile" src="assets/editing/elevenlabs.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="tool-name">Eleven Labs</span></button></li></ul></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-col glass-card">
+        <h3 class="col-title"><svg class="icon"><use href="#icon-spark"></use></svg> Techniques &amp; Methods</h3>
+        <table class="stack-table">
+          <thead><tr><th scope="col">Category</th><th scope="col">Stack</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Photo Manipulation</th><td><ul class="chip-list"><li><span class="emo" aria-hidden="true">🖼️</span>Background Removal</li><li><span class="emo" aria-hidden="true">✂️</span>Object Removal</li><li><span class="emo" aria-hidden="true">🎭</span>Compositing</li><li><span class="emo" aria-hidden="true">🧩</span>Image Retouching</li></ul></td></tr>
+            <tr><th scope="row">Photo Enhancement</th><td><ul class="chip-list"><li><span class="emo" aria-hidden="true">✨</span>Color Correction</li><li><span class="emo" aria-hidden="true">🌈</span>Color Grading</li><li><span class="emo" aria-hidden="true">🔍</span>Sharpening</li><li><span class="emo" aria-hidden="true">💡</span>Exposure Adjustment</li></ul></td></tr>
+            <tr><th scope="row">Graphic Design</th><td><ul class="chip-list"><li><span class="emo" aria-hidden="true">🎨</span>Typography</li><li><span class="emo" aria-hidden="true">📐</span>Layout Design</li><li><span class="emo" aria-hidden="true">🖌️</span>Digital Art</li><li><span class="emo" aria-hidden="true">🧱</span>Composition</li></ul></td></tr>
+            <tr><th scope="row">Video Editing</th><td><ul class="chip-list"><li><span class="emo" aria-hidden="true">✂️</span>Cutting &amp; Trimming</li><li><span class="emo" aria-hidden="true">🔗</span>Transitions</li><li><span class="emo" aria-hidden="true">🎬</span>Montage</li><li><span class="emo" aria-hidden="true">⏱️</span>Speed Ramping</li></ul></td></tr>
+            <tr><th scope="row">Motion Graphics</th><td><ul class="chip-list"><li><span class="emo" aria-hidden="true">🎞️</span>Keyframing</li><li><span class="emo" aria-hidden="true">🔄</span>Motion Tracking</li><li><span class="emo" aria-hidden="true">📊</span>Animation</li><li><span class="emo" aria-hidden="true">🌀</span>2D Motion Graphics</li></ul></td></tr>
+            <tr><th scope="row">VFX &amp; Compositing</th><td><ul class="chip-list"><li><span class="emo" aria-hidden="true">💥</span>Visual Effects</li><li><span class="emo" aria-hidden="true">🟢</span>Green Screen</li><li><span class="emo" aria-hidden="true">🎭</span>Masking</li><li><span class="emo" aria-hidden="true">🧩</span>Layer Compositing</li></ul></td></tr>
+            <tr><th scope="row">Color Grading</th><td><ul class="chip-list"><li><span class="emo" aria-hidden="true">🎨</span>LUTs</li><li><span class="emo" aria-hidden="true">🌈</span>Cinematic Looks</li><li><span class="emo" aria-hidden="true">🎚️</span>Color Correction</li><li><span class="emo" aria-hidden="true">💡</span>Lighting</li></ul></td></tr>
+            <tr><th scope="row">Audio Editing</th><td><ul class="chip-list"><li><span class="emo" aria-hidden="true">🎙️</span>Voice Enhancement</li><li><span class="emo" aria-hidden="true">🔊</span>Noise Reduction</li><li><span class="emo" aria-hidden="true">🎵</span>Sound Design</li><li><span class="emo" aria-hidden="true">🎛️</span>Audio Mixing</li></ul></td></tr>
+            <tr><th scope="row">AI Editing</th><td><ul class="chip-list"><li><span class="emo" aria-hidden="true">🤖</span>AI Enhancement</li><li><span class="emo" aria-hidden="true">🪄</span>Background Generation</li><li><span class="emo" aria-hidden="true">🗣️</span>Voice Enhancement</li><li><span class="emo" aria-hidden="true">✨</span>Image Upscaling</li></ul></td></tr>
+            <tr><th scope="row">Post Production</th><td><ul class="chip-list"><li><span class="emo" aria-hidden="true">📦</span>Rendering</li><li><span class="emo" aria-hidden="true">📤</span>Exporting</li><li><span class="emo" aria-hidden="true">📱</span>Aspect Ratios</li><li><span class="emo" aria-hidden="true">🎯</span>Quality Optimization</li></ul></td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+    </div>
+  </section>
 
     <section id="education">
         <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Education & <span>Certifications</span></h2>
@@ -248,7 +257,7 @@
                     <div class="timeline-item">
                         <div class="timeline-date">2022 - 2023</div>
                         <div class="timeline-title">Intermediate (Class 12th)</div>
-                        <div class="timeline-subtitle">Hira Lal Inter College, Prayagraj, U.P.</div>
+                        <div class="timeline-subtitle">Hira Lal Patel Inter College, Prayagraj, U.P.</div>
                         <div class="timeline-desc">
                             Completed secondary education with 60.9%, building the foundation for technical and mathematical studies.
                         </div>
@@ -293,6 +302,55 @@
         </div>
     </section>
 
+    <section id="journey">
+        <h2 class="section-title"><i class="fa-solid fa-route"></i> My <span>Journey</span></h2>
+        <p class="section-subtitle">From school to code, content and freelance work.</p>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">2020 – 21</div>
+                <div class="timeline-title">High School</div>
+                <div class="timeline-subtitle">Sindhu Vidya Mandir Inter College</div>
+                <div class="timeline-desc">Completed 10th with 71%.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2022 – 23</div>
+                <div class="timeline-title">Intermediate</div>
+                <div class="timeline-subtitle">Hira Lal Patel Inter College</div>
+                <div class="timeline-desc">Completed 12th with 60.9% and moved on to computer applications.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2023</div>
+                <div class="timeline-title">Started BCA</div>
+                <div class="timeline-subtitle">Dr. C.V. Raman University</div>
+                <div class="timeline-desc">Began my Bachelor of Computer Applications — programming, web development and core IT concepts.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">Along the way</div>
+                <div class="timeline-title">Certifications</div>
+                <div class="timeline-subtitle">ADCA · CCC · O Level</div>
+                <div class="timeline-desc">Added practical computer certifications next to my degree.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">Alongside studies</div>
+                <div class="timeline-title">Creator &amp; freelancer</div>
+                <div class="timeline-subtitle">Web, photo and video editing</div>
+                <div class="timeline-desc">Took on freelance work and grew my own content brands: The Gaminggram, Bit Sa Gyan, Clicky Akshat and Crzyedtz.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2025</div>
+                <div class="timeline-title">Building in public</div>
+                <div class="timeline-subtitle">GitHub projects</div>
+                <div class="timeline-desc">Started publishing real projects — MetriFlow, CalFlow, CoreLife and Portfolio-Web-Dev.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2026</div>
+                <div class="timeline-title">BCA graduate</div>
+                <div class="timeline-subtitle">Open to opportunities</div>
+                <div class="timeline-desc">Completed BCA (2023–2026). Looking for roles, internships, freelance work and collaborations.</div>
+            </div>
+        </div>
+    </section>
+
     <section id="career">
         <h2 class="section-title"><i class="fa-solid fa-briefcase"></i> Career & <span>Projects</span></h2>
         <p class="section-subtitle">Practical work experience, active projects, and language proficiencies.</p>
@@ -301,9 +359,31 @@
         <div class="career-grid">
             <div class="glass-card career-card">
                 <div>
+                    <h3 class="career-title"><i class="fa-solid fa-calculator"></i> MetriFlow</h3>
+                    <p class="career-desc">An advanced calculator and unit converter website with its own themes.</p>
+                </div>
+            </div>
+
+            <div class="glass-card career-card">
+                <div>
+                    <h3 class="career-title"><i class="fa-solid fa-layer-group"></i> CoreLife</h3>
+                    <p class="career-desc">My umbrella site linking my career, gaming, tech and creator pages, with a collaboration form.</p>
+                </div>
+            </div>
+
+            <div class="glass-card career-card">
+                <div>
+                    <h3 class="career-title"><i class="fa-solid fa-user-tie"></i> Fresher &amp; Independent Developer</h3>
+                    <p class="career-desc">A motivated fresher currently focused on building practical projects, developing useful tools, and creating digital assets that support my personal and professional work. I actively take part in online contests, internships and work-from-home opportunities to gain hands-on experience.</p>
+                </div>
+            </div>
+
+            
+            <div class="glass-card career-card">
+                <div>
                     <h3 class="career-title"><i class="fa-solid fa-calendar-check"></i> CalFlow - Productivity Web App</h3>
                     <p class="career-desc">
-                        Developed a productivity suite with calendar, clock, calculator, and while improving UI security and fixing responsive layout issues.
+                        Developed a productivity suite with calendar, clock and calculator, while improving UI security and fixing responsive layout issues.
                     </p>
                 </div>
             </div>
@@ -348,6 +428,22 @@
             <div>
                 <div class="contact-info-list">
                     <div class="contact-info-item">
+                        <div class="contact-icon" style="color: var(--accent-pink);"><i class="fa-brands fa-whatsapp"></i></div>
+                        <div>
+                            <div class="contact-label">Business WhatsApp</div>
+                            <a href="https://wa.me/919369718652" target="_blank" rel="noopener" class="contact-value">+91 9369718652</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-icon" style="color: var(--accent-pink);"><i class="fa-solid fa-file-lines"></i></div>
+                        <div>
+                            <div class="contact-label">Resume</div>
+                            <a href="assets/resume/resume.html" target="_blank" rel="noopener" class="contact-value">View my resume</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
                         <div class="contact-icon" style="color: var(--accent-pink);"><i class="fa-solid fa-envelope"></i></div>
                         <div>
                             <div class="contact-label">Email</div>
@@ -359,7 +455,7 @@
                         <div class="contact-icon" style="color: var(--accent-sky-blue);"><i class="fa-solid fa-phone"></i></div>
                         <div>
                             <div class="contact-label">Phone</div>
-                            <a href="tel:+919198551021" class="contact-value">+91 9369718652</a>
+                            <a href="tel:+919369718652" class="contact-value">+91 9369718652</a>
                         </div>
                     </div>
 
@@ -415,7 +511,50 @@
         <a href="#home" class="back-to-top" title="Back to Top"><i class="fa-solid fa-arrow-up"></i></a>
     </footer>
 
+    <svg class="icon-sprite" aria-hidden="true">
+  <defs>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><path d="M12 2.5v2.6"/><path d="M12 18.9v2.6"/><path d="M4.2 4.2l1.9 1.9"/><path d="M17.9 17.9l1.9 1.9"/><path d="M2.5 12h2.6"/><path d="M18.9 12h2.6"/><path d="M4.2 19.8l1.9-1.9"/><path d="M17.9 6.1l1.9-1.9"/></g></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.5 14.7A8.5 8.5 0 1 1 9.3 3.5a7 7 0 0 0 11.2 11.2Z"/></symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10v7"/><circle cx="7.5" cy="7" r="0.4" fill="currentColor" stroke="none"/><path d="M11.5 17v-4.2c0-1.5 1-2.4 2.3-2.4 1.3 0 2.2.9 2.2 2.4V17"/><path d="M11.5 10v7"/></symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24"><path d="M12 2.5c-5.2 0-9.5 4.3-9.5 9.6 0 4.2 2.7 7.8 6.5 9 .5.1.6-.2.6-.5v-1.8c-2.6.6-3.2-1.2-3.2-1.2-.4-1.1-1-1.4-1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.1-.2-4.3-1.1-4.3-4.7 0-1 .4-1.9 1-2.6-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.3 9.3 0 0 1 4.9 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.6 0 3.6-2.2 4.5-4.3 4.7.3.3.6.9.6 1.9v2.8c0 .3.2.6.6.5 3.8-1.3 6.5-4.8 6.5-9C21.5 6.8 17.2 2.5 12 2.5Z"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21.5s7-6.4 7-12A7 7 0 0 0 5 9.5c0 5.6 7 12 7 12Z"/><circle cx="12" cy="9.5" r="2.4"/></symbol>
+    <symbol id="icon-cap" viewBox="0 0 24 24"><path d="M2.5 9.5 12 5l9.5 4.5-9.5 4.5-9.5-4.5Z"/><path d="M6.5 11.6v4.3c0 1.4 2.5 2.6 5.5 2.6s5.5-1.2 5.5-2.6v-4.3"/><path d="M21.5 9.5v5.4"/></symbol>
+    <symbol id="icon-badge" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.2 7 21l5-2.6 5 2.6-1.5-6.8"/></symbol>
+    <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8.5 8-4.5 4 4.5 4"/><path d="m15.5 8 4.5 4-4.5 4"/><path d="M13.5 5.5 10.5 18.5"/></symbol>
+    <symbol id="icon-wrench" viewBox="0 0 24 24"><path d="M20 6.5a4.2 4.2 0 0 1-5.6 4L7 18l-2-2 7.5-7.4a4.2 4.2 0 0 1 4-5.7L14 5.4l.6 2 2 .6 2.3-1.5Z"/></symbol>
+    <symbol id="icon-briefcase" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="11" rx="2"/><path d="M8.5 8V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M4 8.5h3l1.5-2h7l1.5 2h3v11H4z"/><circle cx="12" cy="14" r="3.4"/></symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24"><path d="M12 2.5c.6 3.4 2.6 5.4 6 6-3.4.6-5.4 2.6-6 6-.6-3.4-2.6-5.4-6-6 3.4-.6 5.4-2.6 6-6Z"/><path d="M19 15.5c.3 1.6 1.2 2.5 2.8 2.8-1.6.3-2.5 1.2-2.8 2.8-.3-1.6-1.2-2.5-2.8-2.8 1.6-.3 2.5-1.2 2.8-2.8Z"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m4 12.5 5.5 5.5L20 7"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h13.5"/><path d="m13 6.5 6 5.5-6 5.5"/></symbol>
+    <symbol id="icon-youtube" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.4 5 2.6-5 2.6z"/></symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M14 21v-8h2.8l.5-3.2H14V7.8c0-.9.4-1.6 1.7-1.6h1.7V3.4c-.4-.1-1.4-.2-2.4-.2-2.6 0-4.1 1.5-4.1 4.2v2.4H8V13h2.9v8z"/></symbol>
+    <symbol id="icon-pinterest" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10.6 17.5 12.2 10.5"/><path d="M9.4 12.6c-.8-2.6 1-4.6 3.2-4.6 1.9 0 3 1.2 3 2.8 0 2.2-1.3 3.7-3 3.7-.8 0-1.4-.4-1.7-1"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8-4.6-8-10.4A4.6 4.6 0 0 1 12 7.4a4.6 4.6 0 0 1 8 2.7c0 5.8-8 10.4-8 10.4Z"/></symbol>
+    <symbol id="icon-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+    <symbol id="icon-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.3-1-1.6-1-2.7 0-1 .8-1.5 1.8-1.5H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3Z"/><circle cx="7.5" cy="11" r=".9" fill="currentColor" stroke="none"/><circle cx="10" cy="7.3" r=".9" fill="currentColor" stroke="none"/><circle cx="14.5" cy="7.3" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-office" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.5"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.5"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.5"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.5"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></symbol>
+    <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path d="M3.5 20.5 4.9 16A8.5 8.5 0 1 1 8.2 19.2z"/><path d="M9 8.6c0 3.4 2.9 6.4 6.4 6.4l1-1.6-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="icon-gamepad" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.5" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="13.5" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h11l-2 4 2 4H5"/></symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
+  </defs>
+</svg>
+<div class="tool-pop" id="toolPop" role="dialog" aria-modal="true" aria-labelledby="toolPopName" hidden>
+  <div class="tool-pop-backdrop" data-close></div>
+  <div class="tool-pop-card" tabindex="-1">
+    <button class="gh-close tool-pop-close" type="button" aria-label="Close preview" data-close><svg class="icon"><use href="#icon-close"></use></svg></button>
+    <div class="tool-pop-icon" id="toolPopIcon"></div>
+    <h3 id="toolPopName"></h3>
+    <p id="toolPopGroup"></p>
+  </div>
+</div>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <script src="D:\Full-Stack-Web-Dev-Protfolio\assets\js\index_function.js"></script>
+    <script src="assets/js/index_function.js"></script>
 </body>
 </html>
