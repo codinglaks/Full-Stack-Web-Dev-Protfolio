@@ -6,14 +6,6 @@ This portfolio showcases my technical skills, education, certifications, project
 
 ---
 
-## 🌐 Live Demo
-> Add your GitHub Pages link here
-
-Example:
-https://codinglaks.github.io/Portfolio-Web-Dev/
-
----
-
 # ✨ Features
 - Modern Glassmorphism User Interface
 - Responsive Design
