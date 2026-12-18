@@ -137,8 +137,8 @@
     };
   }
 
-  function statBox(label, id) {
-    return '<div class="game-stat"><strong id="' + id + '">0</strong><span>' + label + '</span></div>';
+  function statBox(label, id, cls) {
+    return '<div class="game-stat' + (cls ? ' ' + cls : '') + '"><strong id="' + id + '">0</strong><span>' + label + '</span></div>';
   }
 
   /* ---------------- Tic-Tac-Toe ---------------- */
@@ -157,8 +157,8 @@
         '</div>' +
         '<aside class="game-info"><h3>How to play</h3>' +
           '<p>You are <b>X</b>, the computer is <b>O</b>. Get three in a row — across, down or diagonally — before the computer does.</p>' +
-          '<ul><li>Win = 10 points</li><li>Draw = 5 points</li><li>Loss = 0 points</li></ul>' +
-          '<div class="game-stats">' + statBox('Wins', 'ttt-w') + statBox('Draws', 'ttt-d') + statBox('Losses', 'ttt-l') + statBox('Points', 'ttt-p') + '</div>' +
+          '<ul><li>Win a game and you score 1 point</li><li>If the computer wins, the computer scores 1 point</li><li>A draw gives no points to anyone</li></ul>' +
+          '<div class="game-stats">' + statBox('You (X)', 'ttt-w', 'game-stat--x') + statBox('Computer (O)', 'ttt-l', 'game-stat--o') + statBox('Draws', 'ttt-d') + '</div>' +
         '</aside>' +
       '</div>';
 
@@ -176,18 +176,16 @@
       cells.push(b);
     }
 
-    function points() { return tally.w * 10 + tally.d * 5; }
     function renderStats() {
       panel.querySelector('#ttt-w').textContent = tally.w;
       panel.querySelector('#ttt-d').textContent = tally.d;
       panel.querySelector('#ttt-l').textContent = tally.l;
-      panel.querySelector('#ttt-p').textContent = points();
     }
     function render(winLine) {
       cells.forEach(function (c, i) {
         const v = board[i];
         c.dataset.v = v;
-        c.innerHTML = v ? '<span>' + v + '</span>' : '';
+        if (c._v !== v) { c.innerHTML = v ? '<span>' + v + '</span>' : ''; c._v = v; }
         c.disabled = over || !!v;
         c.classList.toggle('is-win', !!winLine && winLine.indexOf(i) !== -1);
         c.setAttribute('aria-label', 'Row ' + (Math.floor(i / 3) + 1) + ', column ' + (i % 3 + 1) + ': ' + (v || 'empty'));
@@ -221,17 +219,17 @@
       if (result === 'X') tally.w++; else if (result === 'O') tally.l++; else tally.d++;
       store.set('ttt', tally);
       renderStats();
-      const gained = result === 'X' ? 10 : result === 'draw' ? 5 : 0;
       const info = {
-        X:    { kind: 'win',  emoji: '🎉', title: 'You win!' },
-        O:    { kind: 'lose', emoji: '😅', title: 'Computer wins' },
-        draw: { kind: 'draw', emoji: '🤝', title: "It's a draw" }
+        X:    { kind: 'win',  emoji: '🎉', title: 'You win!',      extra: 'You score 1 point.' },
+        O:    { kind: 'lose', emoji: '😅', title: 'Computer wins', extra: 'The computer scores 1 point.' },
+        draw: { kind: 'draw', emoji: '🤝', title: "It's a draw",   extra: 'Draw: no one scores.' }
       }[result];
       statusEl.textContent = info.title;
       window.setTimeout(function () {
         overlay.show({
-          kind: info.kind, emoji: info.emoji, title: info.title, score: points(),
-          extra: '+' + gained + ' this game · W ' + tally.w + ' / D ' + tally.d + ' / L ' + tally.l,
+          kind: info.kind, emoji: info.emoji, title: info.title,
+          score: tally.w + ' – ' + tally.l,
+          extra: info.extra + ' You ' + tally.w + ' · Computer ' + tally.l + ' · Draws ' + tally.d,
           button: 'Play again', onAction: newGame
         });
       }, result === 'draw' ? 300 : 800);
