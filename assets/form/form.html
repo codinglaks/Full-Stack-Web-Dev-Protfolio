@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collaboration Form</title>
+<link rel="stylesheet" href="D:\Full-Stack-Web-Dev-Protfolio\assets\css\form_style.css">
+</head>
+<body>
+<div class="ambient-bg"><div class="ambient-orb orb-1"></div><div class="ambient-orb orb-2"></div><div class="ambient-orb orb-3"></div></div>
+<header class="topbar">
+  <a class="back-btn" href="D:\Full-Stack-Web-Dev-Protfolio\index.html" aria-label="Back to home"><i class="fa-solid fa-arrow-left"></i></a>
+  <span class="topbar-title">Form</span>
+</header>
+
+<main class="wrap">
+  <h1>Let’s work <span>together</span></h1>
+  <p class="subtitle">Tell me about your project or promotion. Fields marked <b class="req">*</b> are required.</p>
+
+  <form id="collabForm" class="glass-card" novalidate>
+    <h2>About you</h2>
+    <div class="row">
+      <label class="field">Name <b class="req">*</b><input name="name" autocomplete="name" required minlength="2"></label>
+      <label class="field">Company name <small>(optional)</small><input name="company" autocomplete="organization"></label>
+    </div>
+    <label class="field">Email <b class="req">*</b><input type="email" name="email" autocomplete="email" required></label>
+    <div class="row">
+      <label class="field">Phone no. <b class="req">*</b><input type="tel" name="phone" id="phone" autocomplete="tel" placeholder="+91 98765 43210" required></label>
+      <label class="field">WhatsApp no. <b class="req">*</b><input type="tel" name="whatsapp" id="whatsapp" placeholder="+91 98765 43210" required></label>
+    </div>
+    <label class="check"><input type="checkbox" id="samePhone"> WhatsApp number is the same as phone number</label>
+
+    <h2>Your request</h2>
+    <label class="field">Subject <b class="req">*</b><input name="subject" required></label>
+    <label class="field">Collaboration type <b class="req">*</b>
+      <select name="type" id="type" required>
+        <option value="">Choose one</option><option>Work</option><option>Promotion</option>
+      </select>
+    </label>
+
+    <label class="field" id="workBox" hidden>Select work <b class="req">*</b>
+      <select name="work" required>
+        <option value="">Choose a site type</option>
+        <option>Portfolio Site</option><option>Promotional Static Site</option><option>Celebration Card Page</option>
+        <option>Static Site</option><option>Full-Stack Site</option>
+      </select>
+    </label>
+
+    <label class="field" id="promoBox" hidden>Select promotion <b class="req">*</b>
+      <select name="promotion" id="promotion" required>
+        <option value="">Choose a platform</option>
+        <option>YouTube Only</option><option>Instagram Only</option><option>Facebook Only</option>
+        <option>Pinterest Only</option><option>LinkedIn Only</option><option>Select Any Two</option><option>All</option>
+      </select>
+    </label>
+
+    <div class="row" id="twoBox" hidden>
+      <label class="field">First platform <b class="req">*</b><select name="platform1" class="platform" required></select></label>
+      <label class="field">Second platform <b class="req">*</b><select name="platform2" class="platform" required></select></label>
+    </div>
+
+    <label class="field">Description <b class="req">*</b>
+      <textarea name="description" id="description" rows="5" maxlength="1000" required minlength="20" placeholder="What do you need, and what is the goal?"></textarea>
+      <small id="count">0 / 1000</small>
+    </label>
+
+    <div class="row">
+      <label class="field">Price<input name="price" id="price" readonly placeholder="Select your work or promotion"></label>
+      <label class="field">Deadline <small>(optional)</small><input type="date" name="deadline" id="deadline"></label>
+    </div>
+    <label class="field">Reference link <small>(optional)</small><input type="url" name="reference" placeholder="https://example.com"></label>
+    <label class="field">Preferred contact method <b class="req">*</b>
+      <select name="contactBy" required><option value="">Choose one</option><option>Email</option><option>Phone Call</option><option>WhatsApp</option></select>
+    </label>
+    <label class="field">Note <small>(optional)</small><textarea name="note" rows="3"></textarea></label>
+
+    <label class="check"><input type="checkbox" name="consent" required> I agree to be contacted about this request <b class="req">*</b></label>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send request</button>
+      <button type="reset" class="btn btn-secondary">Clear form</button>
+    </div>
+    <p id="status" role="status"></p>
+  </form>
+</main>
+
+<script src="D:\Full-Stack-Web-Dev-Protfolio\assets\js\form_function.js"></script>
+</body>
+</html>
