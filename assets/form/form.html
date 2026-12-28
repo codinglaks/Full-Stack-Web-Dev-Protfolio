@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Collaboration Form</title>
-<link rel="stylesheet" href="D:\Full-Stack-Web-Dev-Protfolio\assets\css\form_style.css">
+<link rel="stylesheet" href="../css/form_style.css">
 </head>
 <body>
 <div class="ambient-bg"><div class="ambient-orb orb-1"></div><div class="ambient-orb orb-2"></div><div class="ambient-orb orb-3"></div></div>
 <header class="topbar">
-  <a class="back-btn" href="D:\Full-Stack-Web-Dev-Protfolio\index.html" aria-label="Back to home"><i class="fa-solid fa-arrow-left"></i></a>
+  <a class="back-btn" href="../../index.html" aria-label="Back to home"><i class="fa-solid fa-arrow-left"></i></a>
   <span class="topbar-title">Form</span>
 </header>
 
@@ -74,7 +74,23 @@
     </label>
     <label class="field">Note <small>(optional)</small><textarea name="note" rows="3"></textarea></label>
 
+    <h2>Social Presence <small>(optional)</small></h2>
+    <div class="row">
+      <label class="field">LinkedIn<input type="url" name="linkedin" maxlength="200" placeholder="https://linkedin.com/in/username"></label>
+      <label class="field">GitHub<input type="url" name="github" maxlength="200" placeholder="https://github.com/username"></label>
+    </div>
+    <div class="row">
+      <label class="field">YouTube<input type="url" name="youtube" maxlength="200" placeholder="https://youtube.com/@channel"></label>
+      <label class="field">Facebook<input type="url" name="facebook" maxlength="200" placeholder="https://facebook.com/username"></label>
+    </div>
+    <div class="row">
+      <label class="field">Instagram<input type="url" name="instagram" maxlength="200" placeholder="https://instagram.com/username"></label>
+      <label class="field">Pinterest<input type="url" name="pinterest" maxlength="200" placeholder="https://pinterest.com/username"></label>
+    </div>
+
     <label class="check"><input type="checkbox" name="consent" required> I agree to be contacted about this request <b class="req">*</b></label>
+
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
 
     <div class="actions">
       <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send request</button>
@@ -84,6 +100,6 @@
   </form>
 </main>
 
-<script src="D:\Full-Stack-Web-Dev-Protfolio\assets\js\form_function.js"></script>
+<script src="../js/form_function.js"></script>
 </body>
 </html>

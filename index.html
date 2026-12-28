@@ -23,15 +23,20 @@
             
             <div class="nav-right">
                 <ul class="nav-links" id="navLinks">
-                    <li><li><a href="#home" class="active">Home</a></li>
-<li><a href="#about">About</a></li>
-<li><a href="#education">Education</a></li>
-<li><a href="#journey">Journey</a></li>
-<li><a href="#skills">Skills</a></li>
-<li><a href="#career">Projects</a></li>
-<li><a href="#games">Games</a></li>
-<li><a href="#contact">Contact</a></li>
-                </ul>
+<li class="m-only menu-head">Menu</li>
+<li><a class="active" href="#home"><i class="fa-solid fa-house"></i>Home</a></li>
+<li><a href="#about"><i class="fa-solid fa-user"></i>About</a></li>
+<li><a href="#education"><i class="fa-solid fa-graduation-cap"></i>Education</a></li>
+<li><a href="#journey"><i class="fa-solid fa-route"></i>Journey</a></li>
+<li><a href="#skills"><i class="fa-solid fa-code"></i>Skills</a></li>
+<li><a href="#career"><i class="fa-solid fa-briefcase"></i>Projects</a></li>
+<li class="m-only"><a href="#languages"><i class="fa-solid fa-language"></i>Languages</a></li>
+<li><a href="#games"><i class="fa-solid fa-gamepad"></i>Games</a></li>
+<li><a href="#contact"><i class="fa-solid fa-address-card"></i>Contact</a></li>
+<li class="m-only"><a href="#social"><i class="fa-solid fa-share-nodes"></i>Social links</a></li>
+<li class="m-only"><a href="#collab"><i class="fa-solid fa-handshake"></i>Collaboration</a></li>
+<li class="m-only menu-actions"><a class="menu-cta" href="assets/form/form.html"><i class="fa-solid fa-paper-plane"></i>Start a project</a><a href="assets/resume/resume.html"><i class="fa-solid fa-file-lines"></i>View resume</a></li>
+</ul>
 
                 <button class="theme-toggle-btn" id="themeToggle" title="Toggle Theme">
                     <i class="fa-solid fa-moon"></i>
@@ -455,7 +460,7 @@
 <div class="glass-card step"><b>03</b><h3>Build and launch</h3><p>I develop, test on different screens, deploy and help with fixes.</p></div>
 </div>
 <div class="reach-grid collab-grid">
-<a class="glass-card reach" href="D:\Full-Stack-Web-Dev-Protfolio\assets\form\form.html" target="_blank" rel="noopener"><i class="fa-solid fa-file-signature"></i><strong>Collaboration Form</strong><span>Share your project details</span><b>Open form</b></a>
+<a class="glass-card reach" href="assets/form/form.html" target="_blank" rel="noopener"><i class="fa-solid fa-file-signature"></i><strong>Collaboration Form</strong><span>Share your project details</span><b>Open form</b></a>
 </div>
 </section>
 
@@ -529,5 +534,29 @@
 </svg>
 <div class="sk-pop" id="skPop" hidden><div class="glass-card sk-box" role="dialog" aria-modal="true" aria-labelledby="skName"><button type="button" id="skClose" aria-label="Close">&times;</button><i id="skIcon"></i><h3 id="skName"></h3><p id="skDesc"></p><small id="skCat"></small></div></div>
     <script src="assets/js/index_function.js"></script>
+<script>
+(() => {
+  const menu = document.getElementById('navLinks'), btn = document.getElementById('hamburger');
+  btn.setAttribute('role', 'button'); btn.tabIndex = 0;
+  const open = () => menu.classList.contains('active');
+  const sync = () => {
+    btn.setAttribute('aria-expanded', open());
+    btn.setAttribute('aria-label', open() ? 'Close menu' : 'Open menu');
+    btn.querySelector('i').className = 'fa-solid ' + (open() ? 'fa-xmark' : 'fa-bars');
+    document.documentElement.classList.toggle('menu-open', open());
+  };
+  new MutationObserver(sync).observe(menu, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('click', e => {
+    if (open() && !e.target.closest('#navLinks, #hamburger, #themeToggle')) { e.preventDefault(); btn.click(); }
+    else if (open() && e.target.closest('#navLinks a')) setTimeout(() => open() && btn.click());
+  }, true);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && open()) btn.click();
+    if (e.target === btn && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); btn.click(); }
+  });
+  matchMedia('(min-width: 1200px)').addEventListener('change', e => { if (e.matches && open()) btn.click(); });
+  sync();
+})();
+</script>
 </body>
 </html>

@@ -1,4 +1,8 @@
 const $ = id => document.getElementById(id);
+// Public address only. Never put passwords or keys in this file.
+const API_URL = ['localhost', '127.0.0.1'].includes(location.hostname)
+  ? 'http://127.0.0.1:5000/api/contact'
+  : 'https://YOUR-BACKEND-DOMAIN/api/contact';
 const form = $('collabForm');
 const platforms = ['YouTube', 'Instagram', 'Facebook', 'Pinterest', 'LinkedIn'];
 const selects = [...document.querySelectorAll('.platform')];
@@ -61,7 +65,7 @@ function syncPhone() {
 
 function clearError(el) {
   el.classList.remove('invalid');
-  el.closest('label').querySelector('.error')?.remove();
+  el.closest('label')?.querySelector('.error')?.remove();
 }
 
 function errorFor(el) {
@@ -91,6 +95,22 @@ function validate(el) {
   return !message;
 }
 
+function showPopup(message) {
+  const box = document.createElement('dialog');
+  box.style.cssText = 'margin:auto;max-width:min(360px,90vw);padding:28px;text-align:center;background:#161616;color:#fff;border:1px solid #E63946;border-radius:16px;font-family:inherit';
+  const text = document.createElement('p');
+  text.textContent = message;
+  const ok = document.createElement('button');
+  ok.textContent = 'OK';
+  ok.className = 'btn btn-primary';
+  ok.style.marginTop = '18px';
+  ok.onclick = () => box.close();
+  box.append(text, ok);
+  box.addEventListener('close', () => box.remove());
+  document.body.append(box);
+  box.showModal();
+}
+
 form.addEventListener('input', e => {
   $('status').textContent = '';
   if (e.target.classList.contains('invalid')) validate(e.target);
@@ -99,15 +119,34 @@ form.addEventListener('input', e => {
 });
 form.addEventListener('change', () => { update(); syncPhone(); });
 
-form.addEventListener('submit', e => {
+form.addEventListener('submit', async e => {
   e.preventDefault();
   const fields = [...form.querySelectorAll('input, select, textarea')].filter(el => !el.disabled);
   const bad = fields.filter(el => !validate(el));
-  if (bad.length) { bad[0].focus(); return; }
+  if (bad.length) { bad[0].focus(); showPopup('Please fix the highlighted fields.'); return; }
 
   const data = Object.fromEntries(new FormData(form));
-  console.log('Form data:', data); // send this to your backend here
-  $('status').textContent = 'All details are valid. Sending is not connected yet.';
+  const button = form.querySelector('[type=submit]');
+  button.disabled = true;
+  $('status').textContent = 'Sending...';
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+      signal: AbortSignal.timeout(20000)
+    });
+    const result = await res.json();
+    if (result.ok) form.reset();
+    // runs after the reset handler, so the message is not wiped
+    setTimeout(() => { $('status').textContent = result.message; });
+    showPopup(result.message);
+  } catch {
+    $('status').textContent = 'Could not reach the server. Please try again later.';
+    showPopup($('status').textContent);
+  } finally {
+    button.disabled = false;
+  }
 });
 
 form.addEventListener('reset', () => setTimeout(() => {

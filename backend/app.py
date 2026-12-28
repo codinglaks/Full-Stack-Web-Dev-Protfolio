@@ -1,11 +1,14 @@
 """Collaboration form API: validates the request and emails it over SMTP. Nothing is stored."""
 import os, re, smtplib, ssl
+from html import escape
+from pathlib import Path
+from urllib.parse import urlsplit
 from datetime import date, timedelta
 from email.message import EmailMessage
 from email.utils import formataddr
 
 from dotenv import load_dotenv
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
@@ -41,6 +44,16 @@ PROMO = {"YouTube Only": 1499, "Instagram Only": 1499, "Facebook Only": 1499, "P
 PLATFORMS = {"YouTube", "Instagram", "Facebook", "Pinterest", "LinkedIn"}
 CONTACT = {"Email", "Phone Call", "WhatsApp"}
 
+# form field: (label, allowed domains)
+SOCIALS = {
+    "linkedin": ("LinkedIn", ("linkedin.com",)),
+    "github": ("GitHub", ("github.com",)),
+    "youtube": ("YouTube", ("youtube.com", "youtu.be")),
+    "facebook": ("Facebook", ("facebook.com", "fb.com")),
+    "instagram": ("Instagram", ("instagram.com",)),
+    "pinterest": ("Pinterest", ("pinterest.com", "pin.it")),
+}
+
 class Invalid(Exception):
     pass
 
@@ -69,6 +82,21 @@ def phone(data, key):
     if not re.fullmatch(r"\+?[\d\s-]+", value) or not 10 <= len(re.sub(r"\D", "", value)) <= 15:
         raise Invalid(f"Enter a valid {key} number.")
     return value
+
+def social(data, key):
+    label, domains = SOCIALS[key]
+    link = text(data, key, 200, required=False)
+    if not link:
+        return ""
+    try:
+        parts = urlsplit(link)
+        host = (parts.hostname or "").lower()
+    except ValueError:
+        raise Invalid(f"Enter a valid {label} link.")
+    if (parts.scheme not in ("http", "https") or "@" in parts.netloc or "\\" in link or " " in link
+            or not any(host == d or host.endswith("." + d) for d in domains)):
+        raise Invalid(f"Enter a valid {label} link.")
+    return link
 
 def validate(data):
     f = {"Name": text(data, "name", 80, minimum=2),
@@ -100,13 +128,42 @@ def validate(data):
     link = text(data, "reference", 300, required=False)
     if link and not re.fullmatch(r"https?://\S+", link):
         raise Invalid("Enter a valid reference link.")
+    for name in ("YouTube", "Facebook", "Instagram", "Pinterest"):
+        url = text(data, name.lower(), 300, required=False)
+        if url and not re.fullmatch(r"https?://\S+", url):
+            raise Invalid(f"Enter a full {name} link starting with https://")
+        f[name] = url
     if data.get("consent") != "on":
         raise Invalid("Consent is required.")
     f.update({"Deadline": deadline, "Reference": link,
               "Contact by": choice(data, "contactBy", CONTACT),
               "Description": text(data, "description", 1000, minimum=20, multiline=True),
               "Note": text(data, "note", 1000, required=False, multiline=True)})
+    f.update({label: social(data, key) for key, (label, _) in SOCIALS.items()})
     return f
+
+SECTIONS = {
+    "Your Details": ["Name", "Company"],
+    "Your Request": ["Subject", "Type", "Work", "Promotion", "Platforms", "Price", "Deadline", "Reference"],
+    "Tell Me More": ["Description", "Note"],
+    "Social Presence": [label for label, _ in SOCIALS.values()],
+    "Contact Details": ["Phone", "WhatsApp", "Email", "Contact by"],
+}
+
+def build_html(fields):
+    blocks = []
+    for title, keys in SECTIONS.items():
+        rows = "".join(
+            '<tr><td style="padding:6px 12px 6px 0;color:#b8aecb;width:38%;vertical-align:top">' + key + '</td>'
+            '<td style="padding:6px 0;color:#ffffff;word-break:break-word">'
+            + escape(fields[key]).replace("\n", "<br>") + '</td></tr>'  # escape user input
+            for key in keys if fields.get(key))
+        if rows:
+            blocks.append('<h3 style="color:#a879f0;border-bottom:1px solid #444;padding-bottom:8px;margin:22px 0 8px">'
+                      + title + '</h3><table style="width:100%;border-collapse:collapse">' + rows + '</table>')
+    return ('<div style="background:#1a1319;color:#fff;font-family:Arial,sans-serif;padding:20px;border-radius:12px;max-width:600px">'
+            '<h2 style="margin:0">New Collaboration Request</h2>'
+            '<p style="color:#b8aecb">Submitted through your portfolio form.</p>' + "".join(blocks) + '</div>')
 
 def send_mail(fields):
     msg = EmailMessage()
@@ -114,7 +171,8 @@ def send_mail(fields):
     msg["From"] = formataddr((f"{fields['Name']} ({fields['Email']})", SMTP_USER))
     msg["To"] = MAIL_TO
     msg["Reply-To"] = fields["Email"]
-    msg.set_content("\n".join(f"{k}: {v or '-'}" for k, v in fields.items()))  # plain text only
+    msg.set_content("\n".join(f"{k}: {v or '-'}" for k, v in fields.items()))  # plain-text fallback
+    msg.add_alternative(build_html(fields), subtype="html")
     context = ssl.create_default_context()  # verifies the server certificate
     if SMTP_PORT == 465:
         with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, context=context, timeout=15) as server:
@@ -129,10 +187,25 @@ def send_mail(fields):
 def reply(ok, message, code=200):
     return jsonify(ok=ok, message=message), code
 
+# Local preview. Only index.html and assets are served, never the backend folder or .env
+SITE = Path(__file__).resolve().parent.parent
+
+@app.get("/")
+def home():
+    return send_from_directory(SITE, "index.html")
+
+@app.get("/index.html")
+def index_page():
+    return send_from_directory(SITE, "index.html")
+
+@app.get("/assets/<path:filename>")
+def assets(filename):
+    return send_from_directory(SITE / "assets", filename)
+
 @app.post("/api/contact")
 @limiter.limit("3 per minute; 10 per day")
 def contact():
-    if request.headers.get("Origin") not in ORIGINS:
+    if request.headers.get("Origin") not in ORIGINS + [request.host_url.rstrip("/")]:
         return reply(False, "Request not allowed.", 403)
     data = request.get_json(silent=True)
     if not isinstance(data, dict):
@@ -163,8 +236,9 @@ def secure_headers(response):
     response.headers.update({
         "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY",
         "Referrer-Policy": "no-referrer", "Cache-Control": "no-store",
-        "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
         "Strict-Transport-Security": "max-age=31536000"})
+    if request.path.startswith("/api/"):
+        response.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
     return response
 
 if __name__ == "__main__":
