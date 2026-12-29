@@ -6,3 +6,6 @@ dependencies = ["flask"]
 
 [dependency-groups]
 dev = ["workers-py"]
+
+[tool.setuptools]
+py-modules = []
