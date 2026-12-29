@@ -1,187 +1,118 @@
-# 💼 Lakshya Singh - Personal Portfolio Website
+<div align="center">
 
-A modern, elegant, and fully responsive personal portfolio website built using **HTML5**, **CSS3**, and **Vanilla JavaScript**.
+# 💼 Lakshya Singh | Full Stack Web Developer Portfolio
 
-This portfolio showcases my technical skills, education, certifications, projects, and professional contact information while maintaining a clean, premium UI inspired by modern web design principles.
+A responsive personal portfolio with an online resume, a collaboration form and a Python backend.
 
----
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
 
-# ✨ Features
-- Modern Glassmorphism User Interface
-- Responsive Design
-- Dark & Light Theme Toggle
-- Animated Background Effects
-- Smooth Scrolling Navigation
-- Scroll Progress Indicator
-- Sticky Navigation Bar
-- Mobile Navigation Menu
-- Interactive Skills Section
-- Timeline Based Education Layout
-- Projects Showcase
-- Contact Form using EmailJS
-- Social Media Integration
-- Font Awesome Icons
-- Google Fonts Integration
-- Modern CSS Variables
-- Clean Single File Architecture
+</div>
 
 ---
 
-# 🛠 Technologies Used
-## Frontend
-- HTML5
-- CSS3
-- JavaScript (ES6)
+## 📑 Contents
 
-## Libraries & Services
-- Font Awesome
-- Google Fonts
-- EmailJS
+- [About](#-about)
+- [Features](#-features)
+- [My work](#-my-work)
+- [Project structure](#-project-structure)
+- [Getting started](#-getting-started)
+- [Security](#-security)
+- [Connect](#-connect)
 
----
+## 👨‍💻 About
 
-# 📂 Project Structure
+I’m a Full Stack Web Developer and freelancer from Prayagraj, India. This project brings my skills, journey, projects and contact options together in one place.
 
-```
-Portfolio/
-│
-├── index.html
-└── README.md
+## ✨ Features
 
-```
+| | Feature | Description |
+|---|---|---|
+| 🏠 | **Portfolio** | About, education, journey, skills, projects and languages |
+| 📄 | **Resume** | A separate resume page with light and dark themes |
+| 📨 | **Collaboration form** | Work and promotion requests with automatic pricing and email delivery |
+| 🎮 | **Play Zone** | Tic-Tac-Toe, Snake and Sudoku in plain JavaScript |
+| 🌗 | **Theme switch** | Light and dark modes |
+| 📱 | **Responsive design** | Layouts for desktop, tablet and mobile |
 
-The complete project is contained inside a single HTML file.
-CSS and JavaScript are embedded internally.
+## 🚀 My work
 
----
+| Project | What it is |
+|---|---|
+| 🧮 **MetriFlow** | Advanced calculator and unit converter with themes |
+| 📅 **CalFlow** | Productivity app with calendar, clock and calculator |
+| 🧩 **CoreLife** | Personal umbrella site with a Flask backend for collaboration emails |
+| 🗂️ **Portfolio and mini projects** | Portfolio sites, to-do apps, Python database systems and utilities |
 
-# 📱 Responsive Design
-The website is fully optimized for
-- Desktop
-- Laptop
-- Tablet
-- Mobile Devices
-using CSS Media Queries.
+## 📁 Project structure
 
----
-
-# 🎨 UI Features
-- Premium Glassmorphism Cards
-- Gradient Backgrounds
-- Ambient Blur Effects
-- Animated Buttons
-- Smooth Hover Effects
-- Elegant Typography
-- Professional Color Palette
-- Interactive Sections
-
----
-
-# 📄 Website Sections
-- Home
-- About Me
-- Skills
-- Education
-- Certifications
-- Projects
-- Languages
-- Contact
-
----
-
-# 🚀 Main Functionalities
-## Theme Switcher
-Switch instantly between
-- Dark Theme
-- Light Theme
-
----
-
-## Navigation
-- Sticky Header
-- Active Section Highlight
-- Smooth Scrolling
-- Mobile Hamburger Menu
-
----
-
-## Contact Form
-Integrated using **EmailJS**
-Users can send messages directly from the portfolio without any backend.
-
----
-
-## Scroll Progress
-Displays page reading progress at the top.
-
----
-
-## Mobile Friendly
-The layout automatically adapts for
-- Mobile
-- Tablet
-- Desktop
-
----
-
-# 📷 Preview
-Replace these images with your own screenshots.
-
-```
-assets/
-home.png
-about.png
-skills.png
-projects.png
-contact.png
+```text
+.
+├── index.html              # Home page
+├── assets/
+│   ├── css/                # Page styles
+│   ├── js/                 # Page scripts
+│   ├── form/form.html      # Collaboration form
+│   └── resume/resume.html  # Resume page
+└── backend/
+    ├── app.py              # Flask API
+    └── requirements.txt    # Python packages
 ```
 
+## ⚙️ Getting started
+
+**1. Install the packages** (inside a virtual environment is recommended)
+
+```bash
+pip install -r backend/requirements.txt
+```
+
+**2. Create a `.env` file** with your own values
+
+```env
+SMTP_HOST=
+SMTP_PORT=
+SMTP_USER=
+SMTP_PASSWORD=
+MAIL_TO=
+ALLOWED_ORIGINS=http://127.0.0.1:5000
+```
+
+> ⚠️ Never commit `.env`. Add it to `.gitignore`.
+
+**3. Run the app**
+
+```bash
+python backend/app.py
+```
+
+Then open `http://127.0.0.1:5000`.
+
+**Deployment:** set your backend address in `assets/js/form_function.js`, and add your site’s address to `ALLOWED_ORIGINS`.
+
+## 🔒 Security
+
+- ✅ Input validation on the server
+- ✅ Rate limiting and a spam honeypot
+- ✅ Allowed-origin checks and security headers
+- ✅ Content Security Policy on the pages
+- ✅ Secrets kept in environment variables
+- ✅ The app stores no form submissions; they are sent by email
+
+## 🤝 Connect
+
+[![GitHub](https://img.shields.io/badge/GitHub-codinglaks-181717?style=for-the-badge&logo=github)](https://github.com/codinglaks)
+
+Have a project in mind? Use the collaboration form on the portfolio.
+
 ---
 
-# 🧑 About Me
-I am a passionate Full Stack Web Developer focused on creating responsive, user-friendly, and visually appealing web applications. I enjoy building modern interfaces, solving real-world problems, and continuously learning new technologies.
+<div align="center">
 
----
+Made with ❤️ by **Lakshya Singh**
 
-# 📫 Contact
-**Lakshya Singh**
-
-📧 Email :
-crazyachat2468@gmail.com
-
-LinkedIn :
-https://linkedin.openinapp.co/cjz02
-
-GitHub :
-https://openinapp.link/1m7vy
-
-📍 Prayagraj, Uttar Pradesh, India
-
----
-
-# ⭐ Future Improvements
-- Download Resume
-- Blog Section
-- Project Filtering
-- Animations using GSAP
-- Portfolio CMS
-- Multi-language Support
-- Accessibility Improvements
-- Performance Optimization
-
----
-
-# 📜 License
-This project is licensed under the MIT License.
-
----
-
-# 🙏 Acknowledgements
-- Google Fonts
-- Font Awesome
-- EmailJS
-
----
-
-## ⭐ If you like this project
-Give it a ⭐ on GitHub.
+</div>

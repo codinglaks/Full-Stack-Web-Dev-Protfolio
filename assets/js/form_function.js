@@ -134,7 +134,7 @@ form.addEventListener('submit', async e => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
-      signal: AbortSignal.timeout(20000)
+      signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined
     });
     const result = await res.json();
     if (result.ok) form.reset();

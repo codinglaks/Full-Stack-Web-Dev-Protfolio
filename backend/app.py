@@ -12,6 +12,7 @@ from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
+from werkzeug.exceptions import HTTPException
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 load_dotenv()
@@ -63,7 +64,7 @@ def text(data, key, limit, required=True, minimum=1, multiline=False):
         raise Invalid(f"Invalid {key}.")
     value = value.replace("\r\n", "\n").strip()
     # strip control characters; single-line fields also lose newlines (header injection)
-    pattern = r"[\x00-\x08\x0b-\x1f\x7f]" if multiline else r"[\x00-\x1f\x7f]"
+    pattern = r"[\x00-\x08\x0b-\x1f\x7f-\x9f\u2028\u2029\u202a-\u202e\u2066-\u2069\ud800-\udfff]" if multiline else r"[\x00-\x1f\x7f-\x9f\u2028\u2029\u202a-\u202e\u2066-\u2069\ud800-\udfff]"
     value = re.sub(pattern, " ", value)
     if not value and not required:
         return ""
@@ -73,7 +74,7 @@ def text(data, key, limit, required=True, minimum=1, multiline=False):
 
 def choice(data, key, allowed):
     value = data.get(key)
-    if not isinstance(value, str) or value not in allowed:
+    if not isinstance(value, str) or value not in allowed:  # type first, lists are unhashable
         raise Invalid(f"Choose a valid {key}.")
     return value
 
@@ -128,11 +129,6 @@ def validate(data):
     link = text(data, "reference", 300, required=False)
     if link and not re.fullmatch(r"https?://\S+", link):
         raise Invalid("Enter a valid reference link.")
-    for name in ("YouTube", "Facebook", "Instagram", "Pinterest"):
-        url = text(data, name.lower(), 300, required=False)
-        if url and not re.fullmatch(r"https?://\S+", url):
-            raise Invalid(f"Enter a full {name} link starting with https://")
-        f[name] = url
     if data.get("consent") != "on":
         raise Invalid("Consent is required.")
     f.update({"Deadline": deadline, "Reference": link,
@@ -204,6 +200,7 @@ def assets(filename):
 
 @app.post("/api/contact")
 @limiter.limit("3 per minute; 10 per day")
+@limiter.shared_limit("30 per hour; 100 per day", scope="all-mail", key_func=lambda: "all")  # protects the mailbox
 def contact():
     if request.headers.get("Origin") not in ORIGINS + [request.host_url.rstrip("/")]:
         return reply(False, "Request not allowed.", 403)
@@ -218,7 +215,7 @@ def contact():
         return reply(False, str(error), 400)
     try:
         send_mail(fields)
-    except (smtplib.SMTPException, OSError) as error:
+    except (smtplib.SMTPException, OSError, ValueError) as error:
         app.logger.error("Mail failed: %s", type(error).__name__)  # no user data in logs
         return reply(False, "Could not send right now. Please try again later.", 502)
     return reply(True, "Request sent. I will contact you soon.")
@@ -231,13 +228,23 @@ def too_large(_):
 def too_many(_):
     return reply(False, "Too many requests. Please try again later.", 429)
 
+@app.errorhandler(Exception)
+def unexpected(error):
+    if isinstance(error, HTTPException):
+        return reply(False, error.name, error.code)
+    app.logger.error("Unhandled: %s", type(error).__name__)  # no details or user data leak
+    return reply(False, "Something went wrong. Please try again later.", 500)
+
 @app.after_request
 def secure_headers(response):
     response.headers.update({
         "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY",
-        "Referrer-Policy": "no-referrer", "Cache-Control": "no-store",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+        "Cross-Origin-Opener-Policy": "same-origin",
         "Strict-Transport-Security": "max-age=31536000"})
     if request.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store"  # pages stay cacheable
         response.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
     return response
 

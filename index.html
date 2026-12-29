@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' file: data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' file: data:; connect-src 'self' https: http://127.0.0.1:5000; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lakshya Singh | Full Stack Web Developer</title>
     
@@ -64,13 +66,13 @@
                 </div>
                 
                 <div class="social-links-home">
-                    <a href="https://linkedin.openinapp.co/cjz02" target="_blank" class="social-icon" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                    <a href="https://openinapp.link/1m7vy" target="_blank" class="social-icon" title="GitHub"><i class="fa-brands fa-github"></i></a>
-                    <a href="https://yt.openinapp.co/kznyu" target="_blank" class="social-icon" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                    <a href="https://fb.openinapp.co/bssws" target="_blank" class="social-icon" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="https://insta.openinapp.co/pokvx" target="_blank" class="social-icon" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://openinapp.link/01xfj" target="_blank" class="social-icon" title="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
-                    <a href="https://twtr.openinapp.co/9gfce" target="_blank" class="social-icon" title="X (Twitter)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                    <a href="https://linkedin.openinapp.co/cjz02" target="_blank" rel="noopener noreferrer" class="social-icon" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://openinapp.link/1m7vy" target="_blank" rel="noopener noreferrer" class="social-icon" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://yt.openinapp.co/kznyu" target="_blank" rel="noopener noreferrer" class="social-icon" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://fb.openinapp.co/bssws" target="_blank" rel="noopener noreferrer" class="social-icon" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://insta.openinapp.co/pokvx" target="_blank" rel="noopener noreferrer" class="social-icon" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://openinapp.link/01xfj" target="_blank" rel="noopener noreferrer" class="social-icon" title="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+                    <a href="https://twtr.openinapp.co/9gfce" target="_blank" rel="noopener noreferrer" class="social-icon" title="X (Twitter)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
                 </div>
             </div>
 
@@ -534,29 +536,5 @@
 </svg>
 <div class="sk-pop" id="skPop" hidden><div class="glass-card sk-box" role="dialog" aria-modal="true" aria-labelledby="skName"><button type="button" id="skClose" aria-label="Close">&times;</button><i id="skIcon"></i><h3 id="skName"></h3><p id="skDesc"></p><small id="skCat"></small></div></div>
     <script src="assets/js/index_function.js"></script>
-<script>
-(() => {
-  const menu = document.getElementById('navLinks'), btn = document.getElementById('hamburger');
-  btn.setAttribute('role', 'button'); btn.tabIndex = 0;
-  const open = () => menu.classList.contains('active');
-  const sync = () => {
-    btn.setAttribute('aria-expanded', open());
-    btn.setAttribute('aria-label', open() ? 'Close menu' : 'Open menu');
-    btn.querySelector('i').className = 'fa-solid ' + (open() ? 'fa-xmark' : 'fa-bars');
-    document.documentElement.classList.toggle('menu-open', open());
-  };
-  new MutationObserver(sync).observe(menu, { attributes: true, attributeFilter: ['class'] });
-  document.addEventListener('click', e => {
-    if (open() && !e.target.closest('#navLinks, #hamburger, #themeToggle')) { e.preventDefault(); btn.click(); }
-    else if (open() && e.target.closest('#navLinks a')) setTimeout(() => open() && btn.click());
-  }, true);
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && open()) btn.click();
-    if (e.target === btn && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); btn.click(); }
-  });
-  matchMedia('(min-width: 1200px)').addEventListener('change', e => { if (e.matches && open()) btn.click(); });
-  sync();
-})();
-</script>
 </body>
 </html>

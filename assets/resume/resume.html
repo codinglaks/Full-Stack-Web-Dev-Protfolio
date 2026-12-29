@@ -2,13 +2,15 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' file: data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' file: data:; connect-src 'self' https: http://127.0.0.1:5000; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lakshya.Resume | Full Stack Web Developer</title>
 <meta name="description" content="Resume of Lakshya Singh, Full Stack Web Developer and freelancer from Prayagraj, India.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="D:\Full-Stack-Web-Dev-Protfolio\assets\css\resume_style.css">
+<link rel="stylesheet" href="../css/resume_style.css">
 </head>
 <body data-resume="web">
 
@@ -27,7 +29,7 @@
 <header class="site-header">
   <div class="container header-inner">
     <div class="header-left">
-      <a class="back-btn" href="D:\Full-Stack-Web-Dev-Protfolio\index.html" aria-label="Back to portfolio">
+      <a class="back-btn" href="../../index.html" aria-label="Back to portfolio">
         <svg class="icon" aria-hidden="true"><use href="#i-back"/></svg><span>Back</span>
       </a>
       <span class="brand"><span class="brand-text">Lakshya<span class="brand-dot">.</span>Resume</span></span>
@@ -52,7 +54,7 @@
           <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:laksing2240@gmail.com">laksing2240@gmail.com</a></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+919198551021">+91 9198551021</a></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Prayagraj, Uttar Pradesh</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><a href="https://github.com/codinglaks" target="_blank" rel="noopener">github.com/codinglaks</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><a href="https://github.com/codinglaks" target="_blank" rel="noopener noreferrer">github.com/codinglaks</a></li>
         </ul>
       </div>
     </header>
@@ -154,6 +156,6 @@
   </article>
 </main>
 
-<script src="D:\Full-Stack-Web-Dev-Protfolio\assets\js\resume_function.js"></script>
+<script src="../js/resume_function.js"></script>
 </body>
 </html>

@@ -144,7 +144,9 @@
   /* ---------------- Tic-Tac-Toe ---------------- */
   function initTTT(panel) {
     const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-    const tally = store.get('ttt', { w: 0, d: 0, l: 0 });
+    const saved = store.get('ttt', null) || {};
+    const num = function (v) { return Number.isSafeInteger(v) && v >= 0 ? v : 0; };
+    const tally = { w: num(saved.w), d: num(saved.d), l: num(saved.l) };
     let board, over, busy, gameNo = 0, cells = [];
 
     panel.innerHTML =
@@ -760,4 +762,28 @@
   });
   pop.addEventListener('click', function (e) { if (e.target === pop || e.target.id === 'skClose') close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) close(); });
+})();
+
+/* Mobile menu (moved from index.html so inline scripts can stay blocked) */
+(() => {
+  const menu = document.getElementById('navLinks'), btn = document.getElementById('hamburger');
+  btn.setAttribute('role', 'button'); btn.tabIndex = 0;
+  const open = () => menu.classList.contains('active');
+  const sync = () => {
+    btn.setAttribute('aria-expanded', open());
+    btn.setAttribute('aria-label', open() ? 'Close menu' : 'Open menu');
+    btn.querySelector('i').className = 'fa-solid ' + (open() ? 'fa-xmark' : 'fa-bars');
+    document.documentElement.classList.toggle('menu-open', open());
+  };
+  new MutationObserver(sync).observe(menu, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('click', e => {
+    if (open() && !e.target.closest('#navLinks, #hamburger, #themeToggle')) { e.preventDefault(); btn.click(); }
+    else if (open() && e.target.closest('#navLinks a')) setTimeout(() => open() && btn.click());
+  }, true);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && open()) btn.click();
+    if (e.target === btn && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); btn.click(); }
+  });
+  matchMedia('(min-width: 1200px)').addEventListener('change', e => { if (e.matches && open()) btn.click(); });
+  sync();
 })();

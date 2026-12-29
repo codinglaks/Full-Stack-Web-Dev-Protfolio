@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' file: data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' file: data:; connect-src 'self' https: http://127.0.0.1:5000; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Collaboration Form</title>
 <link rel="stylesheet" href="../css/form_style.css">
@@ -20,18 +22,18 @@
   <form id="collabForm" class="glass-card" novalidate>
     <h2>About you</h2>
     <div class="row">
-      <label class="field">Name <b class="req">*</b><input name="name" autocomplete="name" required minlength="2"></label>
-      <label class="field">Company name <small>(optional)</small><input name="company" autocomplete="organization"></label>
+      <label class="field">Name <b class="req">*</b><input name="name" maxlength="80" autocomplete="name" required minlength="2"></label>
+      <label class="field">Company name <small>(optional)</small><input name="company" maxlength="100" autocomplete="organization"></label>
     </div>
-    <label class="field">Email <b class="req">*</b><input type="email" name="email" autocomplete="email" required></label>
+    <label class="field">Email <b class="req">*</b><input type="email" name="email" maxlength="120" autocomplete="email" required></label>
     <div class="row">
-      <label class="field">Phone no. <b class="req">*</b><input type="tel" name="phone" id="phone" autocomplete="tel" placeholder="+91 98765 43210" required></label>
-      <label class="field">WhatsApp no. <b class="req">*</b><input type="tel" name="whatsapp" id="whatsapp" placeholder="+91 98765 43210" required></label>
+      <label class="field">Phone no. <b class="req">*</b><input type="tel" name="phone" maxlength="25" id="phone" autocomplete="tel" placeholder="+91 98765 43210" required></label>
+      <label class="field">WhatsApp no. <b class="req">*</b><input type="tel" name="whatsapp" maxlength="25" id="whatsapp" placeholder="+91 98765 43210" required></label>
     </div>
     <label class="check"><input type="checkbox" id="samePhone"> WhatsApp number is the same as phone number</label>
 
     <h2>Your request</h2>
-    <label class="field">Subject <b class="req">*</b><input name="subject" required></label>
+    <label class="field">Subject <b class="req">*</b><input name="subject" maxlength="120" required></label>
     <label class="field">Collaboration type <b class="req">*</b>
       <select name="type" id="type" required>
         <option value="">Choose one</option><option>Work</option><option>Promotion</option>
@@ -68,11 +70,11 @@
       <label class="field">Price<input name="price" id="price" readonly placeholder="Select your work or promotion"></label>
       <label class="field">Deadline <small>(optional)</small><input type="date" name="deadline" id="deadline"></label>
     </div>
-    <label class="field">Reference link <small>(optional)</small><input type="url" name="reference" placeholder="https://example.com"></label>
+    <label class="field">Reference link <small>(optional)</small><input type="url" name="reference" maxlength="300" placeholder="https://example.com"></label>
     <label class="field">Preferred contact method <b class="req">*</b>
       <select name="contactBy" required><option value="">Choose one</option><option>Email</option><option>Phone Call</option><option>WhatsApp</option></select>
     </label>
-    <label class="field">Note <small>(optional)</small><textarea name="note" rows="3"></textarea></label>
+    <label class="field">Note <small>(optional)</small><textarea name="note" maxlength="1000" rows="3"></textarea></label>
 
     <h2>Social Presence <small>(optional)</small></h2>
     <div class="row">
