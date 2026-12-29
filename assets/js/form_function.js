@@ -1,8 +1,6 @@
 const $ = id => document.getElementById(id);
 // Public address only. Never put passwords or keys in this file.
-const API_URL = ['localhost', '127.0.0.1'].includes(location.hostname)
-  ? 'http://127.0.0.1:5000/api/contact'
-  : 'https://YOUR-BACKEND-DOMAIN/api/contact';
+const API_URL = '/api/contact';
 const form = $('collabForm');
 const platforms = ['YouTube', 'Instagram', 'Facebook', 'Pinterest', 'LinkedIn'];
 const selects = [...document.querySelectorAll('.platform')];

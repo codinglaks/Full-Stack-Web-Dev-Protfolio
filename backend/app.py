@@ -1,41 +1,35 @@
 """Collaboration form API: validates the request and emails it over SMTP. Nothing is stored."""
-import os, re, smtplib, ssl
+import asyncio, base64, re
 from html import escape
-from pathlib import Path
 from urllib.parse import urlsplit
 from datetime import date, timedelta
 from email.message import EmailMessage
+from email.policy import SMTP as SMTP_POLICY
 from email.utils import formataddr
 
-from dotenv import load_dotenv
-from flask import Flask, jsonify, request, send_from_directory
-from flask_cors import CORS
-from flask_limiter import Limiter
-from flask_limiter.util import get_remote_address
+from flask import Flask, jsonify, request
+from js import Object, Uint8Array
+from pyodide.ffi import run_sync, to_js
 from werkzeug.exceptions import HTTPException
-from werkzeug.middleware.proxy_fix import ProxyFix
+from workers import import_from_javascript, wsgi
 
-load_dotenv()
+app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 16 * 1024  # reject large bodies
+
+def worker_env():
+    return request.environ["workers.env"]
 
 def env(name):
-    value = os.getenv(name, "").strip()
+    value = str(getattr(worker_env(), name, None) or "").strip()
     if not value:
         raise RuntimeError(f"Missing environment variable: {name}")
     return value
 
-SMTP_HOST = env("SMTP_HOST")
-SMTP_PORT = int(env("SMTP_PORT"))
-SMTP_USER = env("SMTP_USER")
-SMTP_PASSWORD = env("SMTP_PASSWORD").replace(" ", "")
-MAIL_TO = env("MAIL_TO")
-ORIGINS = [o.strip().rstrip("/") for o in env("ALLOWED_ORIGINS").split(",") if o.strip()]
+def js_obj(data):
+    return to_js(data, dict_converter=Object.fromEntries)
 
-app = Flask(__name__)
-app.config["MAX_CONTENT_LENGTH"] = 16 * 1024  # reject large bodies
-if os.getenv("TRUST_PROXY") == "1":  # only behind a host's proxy (Vercel, Render)
-    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
-CORS(app, resources={r"/api/*": {"origins": ORIGINS}}, methods=["POST"], allow_headers=["Content-Type"])
-limiter = Limiter(get_remote_address, app=app, storage_uri=os.getenv("RATELIMIT_STORAGE_URI", "memory://"))
+def allowed(binding, key):
+    return run_sync(getattr(worker_env(), binding).limit(js_obj({"key": key}))).success
 
 # Prices live here so a visitor cannot change them
 WORK = {"Portfolio Site": 1199, "Promotional Static Site": 1999, "Celebration Card Page": 799,
@@ -164,46 +158,71 @@ def build_html(fields):
 def send_mail(fields):
     msg = EmailMessage()
     msg["Subject"] = f"[Collab] {fields['Type']}: {fields['Subject']}"
-    msg["From"] = formataddr((f"{fields['Name']} ({fields['Email']})", SMTP_USER))
-    msg["To"] = MAIL_TO
+    msg["From"] = formataddr((f"{fields['Name']} ({fields['Email']})", env("SMTP_USER")))
+    msg["To"] = env("MAIL_TO")
     msg["Reply-To"] = fields["Email"]
     msg.set_content("\n".join(f"{k}: {v or '-'}" for k, v in fields.items()))  # plain-text fallback
     msg.add_alternative(build_html(fields), subtype="html")
-    context = ssl.create_default_context()  # verifies the server certificate
-    if SMTP_PORT == 465:
-        with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, context=context, timeout=15) as server:
-            server.login(SMTP_USER, SMTP_PASSWORD)
-            server.send_message(msg)
-    else:
-        with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=15) as server:
-            server.starttls(context=context)
-            server.login(SMTP_USER, SMTP_PASSWORD)
-            server.send_message(msg)
+    run_sync(asyncio.wait_for(smtp_send(msg), 15))
+
+async def smtp_send(msg):
+    """SMTP over implicit TLS (port 465) using a Cloudflare TCP socket."""
+    host, user, recipient = env("SMTP_HOST"), env("SMTP_USER"), env("MAIL_TO")
+    password = env("SMTP_PASSWORD").replace(" ", "")
+    sockets = import_from_javascript("cloudflare:sockets")
+    sock = sockets.connect(js_obj({"hostname": host, "port": int(env("SMTP_PORT"))}),
+                           js_obj({"secureTransport": "on"}))
+    reader, writer = sock.readable.getReader(), sock.writable.getWriter()
+    buffer = b""
+
+    async def expect(code):
+        nonlocal buffer
+        while True:
+            while b"\r\n" not in buffer:
+                chunk = await reader.read()
+                if chunk.done:
+                    raise OSError("SMTP server closed the connection")
+                buffer += bytes(chunk.value.to_py())
+            line, buffer = buffer.split(b"\r\n", 1)
+            if line[3:4] != b"-":  # last line of the server's reply
+                if not line.startswith(code):
+                    raise OSError("SMTP error " + line[:3].decode(errors="replace"))
+                return
+
+    async def write(data):
+        await writer.write(Uint8Array.new(to_js(data)))
+
+    async def send(line, code):
+        await write(line.encode() + b"\r\n")
+        await expect(code)
+
+    try:
+        await expect(b"220")
+        await send("EHLO portfolio.local", b"250")
+        token = base64.b64encode(f"\0{user}\0{password}".encode()).decode()
+        await send("AUTH PLAIN " + token, b"235")
+        await send(f"MAIL FROM:<{user}>", b"250")
+        await send(f"RCPT TO:<{recipient}>", b"250")
+        await send("DATA", b"354")
+        body = re.sub(rb"(?m)^\.", b"..", msg.as_bytes(policy=SMTP_POLICY))
+        if not body.endswith(b"\r\n"):
+            body += b"\r\n"
+        await write(body + b".\r\n")
+        await expect(b"250")
+        await write(b"QUIT\r\n")
+    finally:
+        await sock.close()
 
 def reply(ok, message, code=200):
     return jsonify(ok=ok, message=message), code
 
-# Local preview. Only index.html and assets are served, never the backend folder or .env
-SITE = Path(__file__).resolve().parent.parent
-
-@app.get("/")
-def home():
-    return send_from_directory(SITE, "index.html")
-
-@app.get("/index.html")
-def index_page():
-    return send_from_directory(SITE, "index.html")
-
-@app.get("/assets/<path:filename>")
-def assets(filename):
-    return send_from_directory(SITE / "assets", filename)
-
 @app.post("/api/contact")
-@limiter.limit("3 per minute; 10 per day")
-@limiter.shared_limit("30 per hour; 100 per day", scope="all-mail", key_func=lambda: "all")  # protects the mailbox
 def contact():
-    if request.headers.get("Origin") not in ORIGINS + [request.host_url.rstrip("/")]:
+    origins = [o.strip().rstrip("/") for o in env("ALLOWED_ORIGINS").split(",") if o.strip()]
+    if request.headers.get("Origin") not in origins + [request.host_url.rstrip("/")]:
         return reply(False, "Request not allowed.", 403)
+    if not allowed("FORM_LIMIT", request.headers.get("CF-Connecting-IP", "local")):
+        return reply(False, "Too many requests. Please try again later.", 429)
     data = request.get_json(silent=True)
     if not isinstance(data, dict):
         return reply(False, "Invalid request.", 400)
@@ -213,10 +232,12 @@ def contact():
         fields = validate(data)
     except Invalid as error:
         return reply(False, str(error), 400)
+    if not allowed("MAIL_LIMIT", "all"):  # protects the mailbox
+        return reply(False, "Too many requests. Please try again later.", 429)
     try:
         send_mail(fields)
-    except (smtplib.SMTPException, OSError, ValueError) as error:
-        app.logger.error("Mail failed: %s", type(error).__name__)  # no user data in logs
+    except Exception as error:
+        app.logger.error("Mail failed: %s: %s", type(error).__name__, str(error)[:40])  # no user data in logs
         return reply(False, "Could not send right now. Please try again later.", 502)
     return reply(True, "Request sent. I will contact you soon.")
 
@@ -248,5 +269,4 @@ def secure_headers(response):
         response.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
     return response
 
-if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=False)
+Default = wsgi.entrypoint(app)

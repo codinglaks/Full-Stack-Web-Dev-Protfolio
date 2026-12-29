@@ -1,0 +1,6 @@
+# Publish ONLY the website files. Everything else stays private.
+*
+!/index.html
+!/_headers
+!/assets/
+!/assets/**
