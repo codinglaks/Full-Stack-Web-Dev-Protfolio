@@ -8,10 +8,10 @@ from email.policy import SMTP as SMTP_POLICY
 from email.utils import formataddr
 
 from flask import Flask, jsonify, request
-from js import Object, Uint8Array
-from pyodide.ffi import run_sync, to_js
+from js import Object, Uint8Array  # type: ignore
+from pyodide.ffi import run_sync, to_js  # type: ignore
 from werkzeug.exceptions import HTTPException
-from workers import import_from_javascript, wsgi
+from workers import import_from_javascript, wsgi  # type: ignore
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024  # reject large bodies
