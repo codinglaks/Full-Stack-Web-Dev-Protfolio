@@ -787,3 +787,36 @@
   matchMedia('(min-width: 1200px)').addEventListener('change', e => { if (e.matches && open()) btn.click(); });
   sync();
 })();
+/* ===== Compact layout: tabs keep all content in the page ===== */
+(function(){
+  function tabs(id, extra){
+    const s=document.getElementById(id); if(!s) return;
+    const items=[...s.querySelectorAll('.category-heading')].map(h=>({label:h.textContent.trim(),head:h,panel:h.nextElementSibling}));
+    (extra||[]).forEach(([src,label])=>{
+      const from=document.getElementById(src); if(!from) return;
+      const box=document.createElement('div');
+      [...from.children].filter(c=>c.tagName!=='H2').forEach(c=>box.appendChild(c));
+      s.appendChild(box); items.push({label,panel:box});
+    });
+    if(items.length<2) return;
+    const bar=document.createElement('div'); bar.className='c-tabs'; bar.setAttribute('role','tablist');
+    const pick=n=>items.forEach((it,i)=>{it.panel.classList.toggle('c-off',i!==n);bar.children[i].setAttribute('aria-selected',i===n);});
+    items.forEach((it,i)=>{
+      const b=document.createElement('button'); b.type='button'; b.setAttribute('role','tab'); b.textContent=it.label; b.onclick=()=>pick(i);
+      bar.appendChild(b); it.panel.classList.add('c-panel'); if(it.head) it.head.classList.add('c-off');
+    });
+    const title=s.querySelector('h2'); const after=title.nextElementSibling&&title.nextElementSibling.tagName==='P'?title.nextElementSibling:title;
+    after.after(bar); pick(0);
+  }
+  tabs('education',[['journey','My journey']]);
+  tabs('skills',[['languages','Spoken languages']]);
+  tabs('career');
+  const g=document.getElementById('games');
+  if(g){
+    const b=document.createElement('button'); b.type='button'; b.className='game-tab c-play'; b.textContent='Play a game';
+    g.querySelector('h2').after(b); g.classList.add('c-closed');
+    const open=()=>{g.classList.remove('c-closed');b.remove();window.dispatchEvent(new Event('resize'));};
+    b.onclick=open;
+    document.querySelectorAll('a[href="#games"]').forEach(a=>a.addEventListener('click',open));
+  }
+})();
